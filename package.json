@@ -1,0 +1,1 @@
+{"dependencies":{"n8n":"latest"},"description":"n8n workflow automation on Uppcoder (Spark free tier) with PostgreSQL","engines":{"node":">=20"},"name":"n8n-uppcoder","private":true,"scripts":{"start":"node index.js"},"version":"1.0.0"}
