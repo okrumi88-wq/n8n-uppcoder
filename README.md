@@ -13,11 +13,17 @@ Uppcoder clones this repo, runs `npm install`, and starts `index.js`.
   (`DB_TYPE=postgresdb`); without PostgreSQL attached, n8n falls back to SQLite
 - `UPPCODER_SELF_URL` -> `N8N_HOST` and `WEBHOOK_URL`
 
-## Required environment variable (set in the Uppcoder stack, not here)
+## Required setup (set in the stack terminal, not here)
 
 - `N8N_ENCRYPTION_KEY`: a long random key used to encrypt stored credentials.
-  Generate one and set it in the stack's environment variables. If it is lost
-  or changed, saved credentials can no longer be decrypted.
+  Uppcoder's portal has no environment-variable field, so the key lives in the
+  persistent home file `~/.config/n8n.env`, created in the stack's terminal:
+  `echo 'export N8N_ENCRYPTION_KEY=<key>' > ~/.config/n8n.env && chmod 600 ~/.config/n8n.env`.
+  `index.js` reads this file on every start and refuses to start without it.
+  Keep a copy of the key somewhere safe: it cannot be recovered if lost.
+  If n8n already started once without this key, it may refuse the new one;
+  in that case stop the app, delete `~/.n8n`, and restart (no credentials
+  exist yet, so nothing is lost).
 
 ## First run
 
